@@ -1,0 +1,15 @@
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.GeneratedMSBuildEditorConfig.editorconfig
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.AssemblyInfoInputs.cache
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.AssemblyInfo.cs
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.csproj.CoreCompileInputs.cache
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.sourcelink.json
+/workspaces/Cmaj/CmajProject/bin/Debug/net10.0/CmajProject
+/workspaces/Cmaj/CmajProject/bin/Debug/net10.0/CmajProject.deps.json
+/workspaces/Cmaj/CmajProject/bin/Debug/net10.0/CmajProject.runtimeconfig.json
+/workspaces/Cmaj/CmajProject/bin/Debug/net10.0/CmajProject.dll
+/workspaces/Cmaj/CmajProject/bin/Debug/net10.0/CmajProject.pdb
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.dll
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/refint/CmajProject.dll
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.pdb
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.genruntimeconfig.cache
+/workspaces/Cmaj/CmajProject/obj/Debug/net10.0/ref/CmajProject.dll
