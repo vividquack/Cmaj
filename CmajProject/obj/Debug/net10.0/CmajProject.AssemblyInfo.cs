@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CmajProject")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+816b227ff1854013ba32343a0583bb5f43c57fb1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6e28c2594950a5e1f6b3faecbfafc90dc7af7e10")]
 [assembly: System.Reflection.AssemblyProductAttribute("CmajProject")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CmajProject")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

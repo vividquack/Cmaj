@@ -1,0 +1,11 @@
+require (Std.cmaj);
+
+entry HelloWorld
+{
+    define Program
+    {
+        stat void Main(){
+            Std.Io.Print("Hello World!");
+        }
+    }
+}

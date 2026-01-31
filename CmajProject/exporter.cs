@@ -1,9 +1,10 @@
 // exporter.cs - CMaj programming language
-// ver 1.0 - copyright vividquack 2026
+// ver 3.0 - copyright vividquack 2026
 
 using System;
 using CMaj.Utils;
 using CMaj.Runner;
+using CMaj.Debug;
 using System.Diagnostics.Contracts;
 
 namespace CMaj.Exporter
@@ -95,10 +96,14 @@ namespace CMaj.Exporter
                         System.IO.File.Delete(file);
                     }
                 }
-                // give output
-                Utils.Utils.Print(buildProcess.StandardOutput.ReadToEnd());
+                
+                // do debug
+                string errorOutput = CMaj.Debug.Debug.Debug(sourceFile);
+                Utils.Utils.Print(errorOutput);
                 return;
-            } else {
+            }
+            else
+            {
                 Utils.Utils.Print("Build succeeded.");
                 // move the exported bin foldder to the source file directory
                 string buildOutputDir = System.IO.Path.Combine(tempDir, "bin", "Release", "net9.0");

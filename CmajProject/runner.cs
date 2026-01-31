@@ -1,5 +1,5 @@
 // runner.cs - CMaj programming language
-// ver 1.1 - copyright vividquack 2026
+// ver 3.0 - copyright vividquack 2026
 
 using System;
 using CMaj.Utils;
