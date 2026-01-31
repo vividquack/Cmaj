@@ -13,3 +13,4 @@
 /workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.pdb
 /workspaces/Cmaj/CmajProject/obj/Debug/net10.0/CmajProject.genruntimeconfig.cache
 /workspaces/Cmaj/CmajProject/obj/Debug/net10.0/ref/CmajProject.dll
+/workspaces/Cmaj/CmajProject/bin/Debug/net10.0/builtins/std.cmaj

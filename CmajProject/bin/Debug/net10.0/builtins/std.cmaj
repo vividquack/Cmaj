@@ -1,0 +1,133 @@
+csource System;
+csource System.Collections.Generic;
+csource System.IO;
+
+entry Std {
+    // Input/Output utilities
+    class Io {
+        pub stat void Print(params object[] messages){
+            each (var msg in messages){
+                Console.Write(msg + " ");
+            }
+            Console.WriteLine();
+        }
+
+        pub stat void PrintLine(object message){
+            Console.WriteLine(message);
+        }
+
+        pub stat str ReadLine(){
+            ret Console.ReadLine();
+        }
+    }
+
+    // Math utilities
+    class math {
+        pub stat int Abs(int x){
+            ret Math.Abs(x);
+        }
+
+        pub stat double Sqrt(double x){
+            ret Math.Sqrt(x);
+        }
+
+        pub stat double Pow(double x, double y){
+            ret Math.Pow(x, y);
+        }
+
+        pub stat double Sin(double x){
+            ret Math.Sin(x);
+        }
+
+        pub stat double Cos(double x){
+            ret Math.Cos(x);
+        }
+    }
+
+    // str utilities
+    class strings {
+        pub stat int Length(str s){
+            ret s.Length;
+        }
+
+        pub stat str ToUpper(str s){
+            ret s.ToUpper();
+        }
+
+        pub stat str ToLower(str s){
+            ret s.ToLower();
+        }
+
+        pub stat str Concat(str a, str b){
+            ret a + b;
+        }
+
+        pub stat bool Contains(str s, str sub){
+            ret s.Contains(sub);
+        }
+    }
+
+    // Collection utilities
+    class collections {
+        pub stat List<T> NewList<T>(){
+            ret new List<T>();
+        }
+
+        pub stat void Add<T>(List<T> list, T item){
+            list.Add(item);
+        }
+
+        pub stat int Count<T>(List<T> list){
+            ret list.Count;
+        }
+
+        pub stat void Remove<T>(List<T> list, T item){
+            list.Remove(item);
+        }
+    }
+
+    // Utility helpers
+    class utils {
+        pub stat int RandomInt(int min, int max){
+            Random rnd = new Random();
+            ret rnd.Next(min, max);
+        }
+
+        pub stat str Now(){
+            ret DateTime.Now.ToString();
+        }
+    }
+
+    // File operations
+    class files {
+        pub stat void WriteText(str path, str content){
+            File.WriteAllText(path, content);
+        }
+
+        pub stat str ReadText(str path){
+            ret File.ReadAllText(path);
+        }
+
+        pub stat void AppendText(str path, str content){
+            File.AppendAllText(path, content);
+        }
+
+        pub stat bool Exists(str path){
+            ret File.Exists(path);
+        }
+
+        pub stat void Delete(str path){
+            if (File.Exists(path)){
+                File.Delete(path);
+            }
+        }
+
+        pub stat str[] ReadLines(str path){
+            ret File.ReadAllLines(path);
+        }
+
+        pub stat void WriteLines(str path, IEnumerable<str> lines){
+            File.WriteAllLines(path, lines);
+        }
+    }
+}

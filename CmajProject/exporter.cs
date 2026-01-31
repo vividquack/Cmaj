@@ -32,6 +32,14 @@ namespace CMaj.Exporter
             }
             string dotnetVersion = process.StandardOutput.ReadToEnd().Trim();
             Utils.Utils.Print(".NET SDK version", dotnetVersion, "found.");
+            // copy builtins to project's directory itself
+            string builtinsPath = System.IO.Path.Combine(AppContext.BaseDirectory, "builtins");
+            string dir = System.IO.Path.GetDirectoryName(sourceFile);
+            foreach (var file in System.IO.Directory.GetFiles(builtinsPath))
+            {
+                var destFile = System.IO.Path.Combine(dir, System.IO.Path.GetFileName(file));
+                System.IO.File.Copy(file, destFile, true);
+            }
             // Compile code
             string compiledCode = Runner.Runner.Run(sourceFile);
             // Create temporary directory
@@ -52,7 +60,6 @@ namespace CMaj.Exporter
             string csprojPath = System.IO.Path.Combine(tempDir, "CmajExport.csproj");
             Utils.Utils.Write(csprojPath, csprojContent);
             // Move generated files to temp directory
-            string dir = System.IO.Path.GetDirectoryName(sourceFile);
             // move all files from dir to tempDir
             foreach (var file in System.IO.Directory.GetFiles(dir))
             {
@@ -77,6 +84,17 @@ namespace CMaj.Exporter
             if (buildProcess.ExitCode != 0)
             {
                 Utils.Utils.Print("Error: Build failed.");
+                // delete builtins from project's directory
+                foreach (var file in System.IO.Directory.GetFiles(dir))
+                {
+                    var fileName = System.IO.Path.GetFileName(file);
+                    // replace .cs with .cmaj
+                    fileName = fileName.Replace(".cs", ".cmaj");
+                    if (System.IO.File.Exists(System.IO.Path.Combine(builtinsPath, fileName)))
+                    {
+                        System.IO.File.Delete(file);
+                    }
+                }
                 // give output
                 Utils.Utils.Print(buildProcess.StandardOutput.ReadToEnd());
                 return;
@@ -90,6 +108,18 @@ namespace CMaj.Exporter
                 {
                     var destFile = System.IO.Path.Combine(exportDir, System.IO.Path.GetFileName(file));
                     System.IO.File.Copy(file, destFile, true);
+                }
+                // delete the temp folder
+                System.IO.Directory.Delete(tempDir, true);
+                // delete builtins from project's directory
+                foreach (var file in System.IO.Directory.GetFiles(dir))
+                {
+                    var fileName = System.IO.Path.GetFileName(file);
+                    fileName = fileName.Replace(".cs", ".cmaj");
+                    if (System.IO.File.Exists(System.IO.Path.Combine(builtinsPath, fileName)))
+                    {
+                        System.IO.File.Delete(file);
+                    }
                 }
                 Utils.Utils.Print("Executable exported to", exportDir);
             }
